@@ -1,0 +1,102 @@
+/* Comet Cursor Effect - Always Visible */
+
+/* Main comet cursor */
+.comet-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  border: 2px solid #2563eb;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  box-shadow: 
+    0 0 0 2px rgba(37, 99, 235, 0.3),
+    0 0 12px rgba(37, 99, 235, 0.5);
+  transition: opacity 0.1s ease, transform 0.1s ease;
+  mix-blend-mode: normal;
+}
+
+/* Main cursor inner glow */
+.comet-cursor::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: #2563eb;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Outer glow ring */
+.comet-cursor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(37, 99, 235, 0.4);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: cursorPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes cursorPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.3);
+    opacity: 0.4;
+  }
+}
+
+/* Trail container */
+.cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 99998;
+}
+
+/* Trail dots */
+.cursor-trail-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #2563eb;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.6);
+  mix-blend-mode: normal;
+  transition: left 0.03s linear, top 0.03s linear, opacity 0.15s ease;
+}
+
+/* Make sure cursor is always visible - no cursor hiding */
+body {
+  cursor: default;
+}
+
+a, button, .task-card, .project-card, .stat-card, 
+input, select, textarea, [role="button"] {
+  cursor: pointer;
+}
+
+/* Responsive - disable on touch */
+@media (hover: none) and (pointer: coarse) {
+  .comet-cursor,
+  .cursor-trail {
+    display: none;
+  }
+}

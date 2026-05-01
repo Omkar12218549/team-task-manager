@@ -1,0 +1,99 @@
+/* Performance-optimized Animated Background */
+.animated-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);
+  will-change: transform;
+}
+
+.wave-container {
+  position: absolute;
+  display: flex;
+  gap: 30px;
+  left: -100px;
+}
+
+.wave-container.wave-2 {
+  top: 40%;
+  animation-delay: -1.5s;
+  opacity: 0.6;
+}
+
+.wave-container.wave-3 {
+  top: 70%;
+  animation-delay: -3s;
+  opacity: 0.4;
+}
+
+/* Cube base styles */
+.cube {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(147, 197, 253, 0.9);
+  background: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.6), inset 0 0 15px rgba(147, 197, 253, 0.3);
+  transform-style: preserve-3d;
+  animation: waveFloat 3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Individual cube variations */
+.cube-1 {
+  animation-delay: 0s;
+  transform: scale(1);
+}
+.cube-2 {
+  animation-delay: -0.3s;
+  transform: scale(0.8);
+}
+.cube-3 {
+  animation-delay: -0.6s;
+  transform: scale(1.2);
+}
+.cube-4 {
+  animation-delay: -0.9s;
+  transform: scale(0.9);
+}
+.cube-5 {
+  animation-delay: -1.2s;
+  transform: scale(1.1);
+}
+
+/* Wave flow animation */
+@keyframes waveFloat {
+  0%, 100% {
+    transform: translateY(0) rotateX(0deg) rotateY(0deg);
+    opacity: 0.5;
+  }
+  25% {
+    transform: translateY(-30px) rotateX(45deg) rotateY(90deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(10px) rotateX(90deg) rotateY(180deg);
+    opacity: 0.7;
+  }
+  75% {
+    transform: translateY(-20px) rotateX(135deg) rotateY(270deg);
+    opacity: 1;
+  }
+}
+
+/* Horizontal wave container movement */
+.wave-container {
+  animation: waveFlow 8s linear infinite;
+}
+
+@keyframes waveFlow {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(100vw + 200px));
+  }
+}
